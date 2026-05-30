@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DDS Trading Tools | Premium Gold Signals</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #1e293b;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 2px solid #10b981;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #10b981;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #0f172a;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+        nav a:hover {
+            background-color: #10b981;
+            color: #0f172a;
+        }
+
+        /* Sections Container */
+        .section-container {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .section-container h2 {
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background-color: #1e293b;
+            max-width: 950px;
+            margin: 0 auto 30px;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed #10b981;
+            text-align: left;
+        }
+        .admin-panel h3 {
+            color: #10b981;
+            margin-top: 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            background-color: #0f172a;
+            color: white;
+            box-sizing: border-box;
+        }
+        .btn-add {
+            background-color: #10b981;
+            color: #0f172a;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-add:hover { background-color: #059669; }
+        .btn-clear {
+            background-color: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* Signal Dashboard Table */
+        .dashboard-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #1e293b;
+            border-radius: 10px;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid #334155;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #334155;
+            white-space: nowrap;
+        }
+        th {
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        tr:hover { background-color: #334155; }
+
+        /* Status & Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        .bg-green { background-color: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .bg-red { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
+        .bg-yellow { background-color: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .bg-gray { background-color: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+        .bg-blue { background-color: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>DDS Trading Tools</h1>
+    </header>
+
+    <nav>
+        <a href="#signals">Live Signals</a>
+    </nav>
+
+    <div class="section-container" id="signals">
+        <h2>DDS Fib-Master Signals (Live)</h2>
+
+        <div class="admin-panel">
+            <h3>⚙️ Admin Panel (Add / Update Signals)</h3>
+            <form id="signalForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Asset Pair</label>
+                        <input type="text" id="asset" value="XAU/USD" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Signal Type</label>
+                        <input type="text" id="type" value="Next Signal" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Entry 01</label>
+                        <input type="text" id="entry1" value="2340.50" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Entry 02</label>
+                        <input type="text" id="entry2" value="2335.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Stop Loss (SL)</label>
+                        <input type="text" id="sl" value="2320.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Take Profit (TP)</label>
+                        <input type="text" id="tp" value="2380.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="status">
+                            <option value="Active">Active 🟢</option>
+                            <option value="Pending">Pending ⚪</option>
+                            <option value="Closed">Closed 🔴</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Result</label>
+                        <select id="result">
+                            <option value="Running">Running ⏳</option>
+                            <option value="Profit">Profit 🟢</option>
+                            <option value="Loss">Loss 🔴</option>
+                            <option value="Break Even">Break Even ⚪</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>TP Hit</label>
+                        <select id="tphit">
+                            <option value="-">-</option>
+                            <option value="TP 1">TP 1 ✅</option>
+                            <option value="TP 2">TP 2 ✅✅</option>
+                            <option value="TP 3">TP 3 ✅✅✅</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn-add">➕ Add Signal to Live Board</button>
+            </form>
+            <button id="clearAllBtn" class="btn-clear">🗑️ Clear All Signals</button>
+        </div>
+
+        <div class="dashboard-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Asset Pair</th>
+                        <th>Signal</th>
+                        <th>Entry 01</th>
+                        <th>Entry 02</th>
+                        <th>SL</th>
+                        <th>TP</th>
+                        <th>Status</th>
+                        <th>Result</th>
+                        <th>TP Hit</th>
+                    </tr>
+                </thead>
+                <tbody id="signalTableBody">
+                    <tr><td colspan="9" style="text-align:center;">Loading Live Signals...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        // 1. Import Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        // 2. Your Firebase Configuration (From the screenshot)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTSuG06fbYPhA_AguY4EE9RqhIUQRavrs",
+            authDomain: "dds-trading-tools.firebaseapp.com",
+            databaseURL: "https://dds-trading-tools-default-rtdb.firebaseio.com",
+            projectId: "dds-trading-tools",
+            storageBucket: "dds-trading-tools.firebasestorage.app",
+            messagingSenderId: "443300768680",
+            appId: "1:443300768680:web:f9ba9150a371ca126ecb9d"
+        };
+
+        // 3. Initialize Firebase & Database
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const signalsRef = ref(db, 'signals'); // We are storing data under a folder called 'signals'
+
+        const tableBody = document.getElementById('signalTableBody');
+        const form = document.getElementById('signalForm');
+        const clearBtn = document.getElementById('clearAllBtn');
+
+        // 4. LISTEN FOR LIVE CHANGES IN DATABASE
+        onValue(signalsRef, (snapshot) => {
+            tableBody.innerHTML = ""; // Clear table before showing new data
+            const data = snapshot.val();
+
+            if (data) {
+                // Convert object to array and reverse it so newest is at the top
+                const signalsArray = Object.values(data).reverse();
+
+                signalsArray.forEach((sig) => {
+                    let statusClass = sig.status === 'Active' ? 'bg-green' : (sig.status === 'Closed' ? 'bg-red' : 'bg-gray');
+                    let resultClass = sig.result === 'Profit' ? 'bg-green' : (sig.result === 'Loss' ? 'bg-red' : (sig.result === 'Running' ? 'bg-yellow' : 'bg-gray'));
+                    let tpClass = sig.tphit !== '-' ? 'bg-blue' : 'bg-gray';
+
+                    let row = `<tr>
+                        <td><strong>${sig.asset}</strong></td>
+                        <td><span class="badge bg-green">${sig.type}</span></td>
+                        <td>${sig.entry1}</td>
+                        <td>${sig.entry2}</td>
+                        <td>${sig.sl}</td>
+                        <td>${sig.tp}</td>
+                        <td><span class="badge ${statusClass}">${sig.status}</span></td>
+                        <td><span class="badge ${resultClass}">${sig.result}</span></td>
+                        <td><span class="badge ${tpClass}">${sig.tphit}</span></td>
+                    </tr>`;
+                    
+                    tableBody.innerHTML += row;
+                });
+            } else {
+                tableBody.innerHTML = `<tr><td colspan="9" style="text-align:center;">No signals available right now.</td></tr>`;
+            }
+        });
+
+        // 5. ADD NEW SIGNAL TO DATABASE
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            let newSignal = {
+                asset: document.getElementById('asset').value,
+                type: document.getElementById('type').value,
+                entry1: document.getElementById('entry1').value,
+                entry2: document.getElementById('entry2').value,
+                sl: document.getElementById('sl').value,
+                tp: document.getElementById('tp').value,
+                status: document.getElementById('status').value,
+                result: document.getElementById('result').value,
+                tphit: document.getElementById('tphit').value,
+                timestamp: Date.now()
+            };
+
+            // Push saves the data directly to Firebase
+            push(signalsRef, newSignal);
+            
+            // Clean the form
+            alert("Signal Added to Live Database!");
+        });
+
+        // 6. CLEAR ALL SIGNALS FROM DATABASE
+        clearBtn.addEventListener('click', function() {
+            if(confirm("Are you sure you want to delete ALL signals from the live database? This cannot be undone!")) {
+                remove(signalsRef);
+            }
+        });
+    </script>
+
+</body>
+</html>
